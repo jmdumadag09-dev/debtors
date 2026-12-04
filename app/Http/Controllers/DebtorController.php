@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Debtor;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\View\View;
 
 class DebtorController extends Controller
@@ -20,6 +21,10 @@ class DebtorController extends Controller
 
     public function show(Debtor $debtor): View
     {
-        return view('debtors.show');
+        $debtor->load(['loans' => fn (HasMany $query) => $query->latest('id')]);
+
+        return view('debtors.show', [
+            'debtor' => $debtor,
+        ]);
     }
 }
